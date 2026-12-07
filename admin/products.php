@@ -406,12 +406,12 @@ if ($action === 'remove_sec_img') {
                 <div class="col-lg-4">
                     <div class="p-4 bg-light rounded border">
                         <div class="mb-3">
-                            <label for="price" class="form-label fw-semibold">Regular Price ($) <span class="text-danger">*</span></label>
+                            <label for="price" class="form-label fw-semibold">Regular Price (<?php echo CURRENCY_SYMBOL; ?>) <span class="text-danger">*</span></label>
                             <input type="number" step="0.01" class="form-control bg-white py-2" id="price" name="price" value="<?php echo isset($_POST['price']) ? (float)$_POST['price'] : $prod['price']; ?>" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="discount_price" class="form-label fw-semibold">Discounted Price ($)</label>
+                            <label for="discount_price" class="form-label fw-semibold">Discounted Price (<?php echo CURRENCY_SYMBOL; ?>)</label>
                             <input type="number" step="0.01" class="form-control bg-white py-2" id="discount_price" name="discount_price" value="<?php echo isset($_POST['discount_price']) ? (float)$_POST['discount_price'] : $prod['discount_price']; ?>">
                         </div>
 
@@ -590,10 +590,10 @@ if ($action === 'remove_sec_img') {
                                     <td><?php echo sanitize($p['category_name']); ?></td>
                                     <td>
                                         <?php if ($p['discount_price']): ?>
-                                            <span class="text-danger fw-bold">$<?php echo number_format($p['discount_price'], 2); ?></span>
-                                            <span class="text-muted text-decoration-line-through small d-block">$<?php echo number_format($p['price'], 2); ?></span>
+                                            <span class="text-danger fw-bold"><?php echo formatPrice($p['discount_price']); ?></span>
+                                            <span class="text-muted text-decoration-line-through small d-block"><?php echo formatPrice($p['price']); ?></span>
                                         <?php else: ?>
-                                            <span class="fw-bold">$<?php echo number_format($p['price'], 2); ?></span>
+                                            <span class="fw-bold"><?php echo formatPrice($p['price']); ?></span>
                                         <?php endif; ?>
                                     </td>
                                     <td>

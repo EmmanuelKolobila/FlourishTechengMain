@@ -208,23 +208,23 @@ if ($action === 'invoice') {
                     <?php foreach ($items as $item): ?>
                         <tr>
                             <td><strong><?php echo sanitize($item['product_name']); ?></strong></td>
-                            <td class="text-center">$<?php echo number_format($item['price'], 2); ?></td>
+                            <td class="text-center"><?php echo formatPrice($item['price']); ?></td>
                             <td class="text-center"><?php echo $item['quantity']; ?></td>
-                            <td class="text-end">$<?php echo number_format($item['total_price'], 2); ?></td>
+                            <td class="text-end"><?php echo formatPrice($item['total_price']); ?></td>
                         </tr>
                     <?php endforeach; ?>
                     
                     <tr>
                         <td colspan="3" class="text-end fw-bold">Cart Subtotal:</td>
-                        <td class="text-end fw-bold">$<?php echo number_format($order['total_amount'], 2); ?></td>
+                        <td class="text-end fw-bold"><?php echo formatPrice($order['total_amount']); ?></td>
                     </tr>
                     <tr>
                         <td colspan="3" class="text-end fw-bold">VAT & Taxes:</td>
-                        <td class="text-end fw-bold">$<?php echo number_format($order['discount_amount'], 2); ?></td>
+                        <td class="text-end fw-bold"><?php echo formatPrice($order['discount_amount']); ?></td>
                     </tr>
                     <tr class="table-success">
                         <td colspan="3" class="text-end fw-bold text-dark">Total Amount Due:</td>
-                        <td class="text-end fw-bold text-dark fs-5">$<?php echo number_format($order['net_amount'], 2); ?></td>
+                        <td class="text-end fw-bold text-dark fs-5"><?php echo formatPrice($order['net_amount']); ?></td>
                     </tr>
                 </tbody>
             </table>
@@ -290,7 +290,7 @@ try {
                             <div class="fw-bold"><?php echo sanitize($o['customer_name']); ?></div>
                             <small class="text-muted"><?php echo sanitize($o['customer_email']); ?></small>
                         </td>
-                        <td><span class="fw-bold">$<?php echo number_format($o['net_amount'], 2); ?></span></td>
+                        <td><span class="fw-bold"><?php echo formatPrice($o['net_amount']); ?></span></td>
                         <td><?php echo sanitize($o['payment_method']); ?></td>
                         <td>
                             <?php 

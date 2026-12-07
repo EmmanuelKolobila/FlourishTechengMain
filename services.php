@@ -164,7 +164,7 @@ if (isCustomerLoggedIn()) {
                     </div>
                     <p class="text-muted small leading-relaxed mb-4"><?php echo sanitize($s['description']); ?></p>
                     <div class="mt-auto d-flex justify-content-between align-items-center">
-                        <span class="text-muted small fw-semibold">Est: <?php echo sanitize($s['price_range']); ?></span>
+                        <span class="text-muted small fw-semibold">Est: <?php echo sanitize(formatPriceRange($s['price_range'])); ?></span>
                         <a href="services.php?request_id=<?php echo $s['id']; ?>#requestFormBox" class="btn btn-primary-custom btn-sm fw-semibold">Book Service</a>
                     </div>
                 </div>

@@ -204,7 +204,7 @@ try {
                                             <small class="text-muted">Stock limit: <?php echo $item['stock_quantity']; ?></small>
                                         </td>
                                         <td>
-                                            $<?php echo number_format($price, 2); ?>
+                                            <?php echo formatPrice($price); ?>
                                         </td>
                                         <td>
                                             <form action="cart.php" method="POST" class="d-flex align-items-center">
@@ -219,7 +219,7 @@ try {
                                             </form>
                                         </td>
                                         <td>
-                                            <span class="fw-bold">$<?php echo number_format($itemSubtotal, 2); ?></span>
+                                            <span class="fw-bold"><?php echo formatPrice($itemSubtotal); ?></span>
                                         </td>
                                         <td>
                                             <form action="cart.php" method="POST" onsubmit="return confirm('Remove item from cart?');">
@@ -245,7 +245,7 @@ try {
                     
                     <div class="d-flex justify-content-between mb-3 text-secondary">
                         <span>Subtotal</span>
-                        <span>$<?php echo number_format($totalAmount, 2); ?></span>
+                        <span><?php echo formatPrice($totalAmount); ?></span>
                     </div>
                     <div class="d-flex justify-content-between mb-3 text-secondary">
                         <span>Estimated Shipping</span>
@@ -256,7 +256,7 @@ try {
 
                     <div class="d-flex justify-content-between mb-4 align-items-center">
                         <span class="fw-bold fs-5">Total</span>
-                        <span class="fw-bold fs-4 text-primary-custom">$<?php echo number_format($totalAmount, 2); ?></span>
+                        <span class="fw-bold fs-4 text-primary-custom"><?php echo formatPrice($totalAmount); ?></span>
                     </div>
 
                     <a href="checkout.php" class="btn btn-primary-custom w-100 py-3 fw-bold shadow-sm">

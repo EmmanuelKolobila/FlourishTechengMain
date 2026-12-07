@@ -177,11 +177,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
             <!-- Price -->
             <div class="mb-4 bg-light p-3 rounded">
                 <?php if ($product['discount_price']): ?>
-                    <span class="text-muted text-decoration-line-through fs-5">$<?php echo number_format($product['price'], 2); ?></span>
-                    <h3 class="text-danger fw-bold mb-0 mt-1">$<?php echo number_format($product['discount_price'], 2); ?></h3>
-                    <small class="text-success fw-semibold"><i class="fa-solid fa-tags me-1"></i>You save $<?php echo number_format($product['price'] - $product['discount_price'], 2); ?></small>
+                    <span class="text-muted text-decoration-line-through fs-5"><?php echo formatPrice($product['price']); ?></span>
+                    <h3 class="text-danger fw-bold mb-0 mt-1"><?php echo formatPrice($product['discount_price']); ?></h3>
+                    <small class="text-success fw-semibold"><i class="fa-solid fa-tags me-1"></i>You save <?php echo formatPrice($product['price'] - $product['discount_price']); ?></small>
                 <?php else: ?>
-                    <h3 class="text-dark fw-bold mb-0">$<?php echo number_format($product['price'], 2); ?></h3>
+                    <h3 class="text-dark fw-bold mb-0"><?php echo formatPrice($product['price']); ?></h3>
                 <?php endif; ?>
             </div>
 

@@ -124,7 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enroll_course'])) {
                             <div class="card-body p-0 d-flex flex-column">
                                 <div class="d-flex justify-content-between mb-2">
                                     <span class="badge bg-light text-dark border"><?php echo sanitize($c['duration']); ?></span>
-                                    <span class="fw-bold text-success">$<?php echo number_format($c['price'], 2); ?></span>
+                                    <span class="fw-bold text-success"><?php echo formatPrice($c['price']); ?></span>
                                 </div>
                                 
                                 <h5 class="fw-bold text-dark mb-2"><?php echo sanitize($c['title']); ?></h5>

@@ -136,8 +136,8 @@ try {
                     <!-- Price Filter -->
                     <div class="mb-4">
                         <label class="form-label fw-semibold d-flex justify-content-between">
-                            <span>Price Range ($)</span>
-                            <span class="text-primary-custom fw-bold" id="priceDisplay">$<?php echo $minPrice; ?> - $<?php echo $maxPrice; ?></span>
+                            <span>Price Range (<?php echo CURRENCY_SYMBOL; ?>)</span>
+                            <span class="text-primary-custom fw-bold" id="priceDisplay"><?php echo CURRENCY_SYMBOL . $minPrice; ?> - <?php echo CURRENCY_SYMBOL . $maxPrice; ?></span>
                         </label>
                         <div class="row g-2">
                             <div class="col-6">
@@ -219,10 +219,10 @@ try {
                                     <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
                                         <div>
                                             <?php if ($p['discount_price']): ?>
-                                                <span class="fw-bold text-danger fs-5">$<?php echo number_format($p['discount_price'], 2); ?></span>
-                                                <span class="text-muted text-decoration-line-through small ms-1">$<?php echo number_format($p['price'], 2); ?></span>
+                                                <span class="fw-bold text-danger fs-5"><?php echo formatPrice($p['discount_price']); ?></span>
+                                                <span class="text-muted text-decoration-line-through small ms-1"><?php echo formatPrice($p['price']); ?></span>
                                             <?php else: ?>
-                                                <span class="fw-bold text-dark fs-5">$<?php echo number_format($p['price'], 2); ?></span>
+                                                <span class="fw-bold text-dark fs-5"><?php echo formatPrice($p['price']); ?></span>
                                             <?php endif; ?>
                                         </div>
                                         <a href="product.php?slug=<?php echo $p['slug']; ?>" class="btn btn-outline-success btn-sm rounded-circle p-2" style="width: 36px; height: 36px; line-height: 1.2;">

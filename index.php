@@ -176,10 +176,10 @@ try {
                             <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
                                 <div>
                                     <?php if ($p['discount_price']): ?>
-                                        <span class="fw-bold text-danger fs-5">$<?php echo number_format($p['discount_price'], 2); ?></span>
-                                        <span class="text-muted text-decoration-line-through small ms-1">$<?php echo number_format($p['price'], 2); ?></span>
+                                        <span class="fw-bold text-danger fs-5"><?php echo formatPrice($p['discount_price']); ?></span>
+                                        <span class="text-muted text-decoration-line-through small ms-1"><?php echo formatPrice($p['price']); ?></span>
                                     <?php else: ?>
-                                        <span class="fw-bold text-dark fs-5">$<?php echo number_format($p['price'], 2); ?></span>
+                                        <span class="fw-bold text-dark fs-5"><?php echo formatPrice($p['price']); ?></span>
                                     <?php endif; ?>
                                 </div>
                                 <a href="product.php?slug=<?php echo $p['slug']; ?>" class="btn btn-outline-success btn-sm rounded-circle p-2" style="width: 36px; height: 36px; line-height: 1.2;">
@@ -212,7 +212,7 @@ try {
                         <h5 class="fw-bold text-dark mb-2"><?php echo sanitize($serv['name']); ?></h5>
                         <p class="text-muted small mb-3"><?php echo sanitize(substr($serv['description'], 0, 120)) . '...'; ?></p>
                         <div class="mt-auto d-flex justify-content-between align-items-center">
-                            <span class="text-muted small fw-semibold">Est: <?php echo sanitize($serv['price_range']); ?></span>
+                            <span class="text-muted small fw-semibold">Est: <?php echo sanitize(formatPriceRange($serv['price_range'])); ?></span>
                             <a href="services.php?request_id=<?php echo $serv['id']; ?>" class="btn btn-primary-custom btn-sm fw-semibold">Request Quotation</a>
                         </div>
                     </div>
@@ -246,7 +246,7 @@ try {
                                 <h5 class="fw-bold text-white mb-2"><?php echo sanitize($c['title']); ?></h5>
                                 <p class="text-light-50 small mb-3"><?php echo sanitize(substr($c['description'], 0, 110)) . '...'; ?></p>
                                 <div class="mt-auto d-flex justify-content-between align-items-center">
-                                    <span class="fw-bold text-success">$<?php echo number_format($c['price'], 2); ?></span>
+                                    <span class="fw-bold text-success"><?php echo formatPrice($c['price']); ?></span>
                                     <a href="training.php?enroll=<?php echo $c['id']; ?>" class="btn btn-outline-light btn-sm fw-semibold">Enroll Now</a>
                                 </div>
                             </div>

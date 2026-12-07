@@ -127,7 +127,7 @@ try {
                                             <tr>
                                                 <td><strong class="text-dark"><?php echo sanitize($order['order_number']); ?></strong></td>
                                                 <td><?php echo date('d M, Y', strtotime($order['created_at'])); ?></td>
-                                                <td><span class="fw-bold">$<?php echo number_format($order['net_amount'], 2); ?></span></td>
+                                                <td><span class="fw-bold"><?php echo formatPrice($order['net_amount']); ?></span></td>
                                                 <td><?php echo sanitize($order['payment_method']); ?> (<?php echo sanitize($order['payment_status']); ?>)</td>
                                                 <td><span class="badge <?php echo $badge; ?>"><?php echo $order['status']; ?></span></td>
                                                 <td>
@@ -172,10 +172,10 @@ try {
                                             </h6>
                                             <div class="mb-3">
                                                 <?php if ($w['discount_price']): ?>
-                                                    <span class="fw-bold text-danger">$<?php echo number_format($w['discount_price'], 2); ?></span>
-                                                    <span class="text-decoration-line-through text-muted small ms-1">$<?php echo number_format($w['price'], 2); ?></span>
+                                                    <span class="fw-bold text-danger"><?php echo formatPrice($w['discount_price']); ?></span>
+                                                    <span class="text-decoration-line-through text-muted small ms-1"><?php echo formatPrice($w['price']); ?></span>
                                                 <?php else: ?>
-                                                    <span class="fw-bold text-dark">$<?php echo number_format($w['price'], 2); ?></span>
+                                                    <span class="fw-bold text-dark"><?php echo formatPrice($w['price']); ?></span>
                                                 <?php endif; ?>
                                             </div>
                                             <div class="d-flex justify-content-between gap-2">
@@ -320,22 +320,22 @@ if (isset($_GET['ajax_order_id'])) {
                     foreach ($items as $item) {
                         echo '<tr>
                             <td><a href="product.php?slug=' . $item['slug'] . '" target="_blank" class="text-decoration-none text-dark">' . sanitize($item['product_name']) . '</a></td>
-                            <td class="text-center">$' . number_format($item['price'], 2) . '</td>
+                            <td class="text-center">' . formatPrice($item['price']) . '</td>
                             <td class="text-center">' . $item['quantity'] . '</td>
-                            <td class="text-end fw-semibold">$' . number_format($item['total_price'], 2) . '</td>
+                            <td class="text-end fw-semibold">' . formatPrice($item['total_price']) . '</td>
                         </tr>';
                     }
                     echo '<tr>
                         <td colspan="3" class="text-end fw-bold">Subtotal:</td>
-                        <td class="text-end fw-bold">$' . number_format($orderInfo['total_amount'], 2) . '</td>
+                        <td class="text-end fw-bold">' . formatPrice($orderInfo['total_amount']) . '</td>
                     </tr>
                     <tr>
                         <td colspan="3" class="text-end fw-bold">Tax & Shipping:</td>
-                        <td class="text-end fw-bold">$' . number_format($orderInfo['discount_amount'], 2) . '</td>
+                        <td class="text-end fw-bold">' . formatPrice($orderInfo['discount_amount']) . '</td>
                     </tr>
                     <tr class="table-success">
                         <td colspan="3" class="text-end fw-bold">Grand Total:</td>
-                        <td class="text-end fw-bold">$' . number_format($orderInfo['net_amount'], 2) . '</td>
+                        <td class="text-end fw-bold">' . formatPrice($orderInfo['net_amount']) . '</td>
                     </tr>
                     </tbody>
                 </table>

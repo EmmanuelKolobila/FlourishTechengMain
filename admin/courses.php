@@ -461,7 +461,7 @@ if (in_array($action, ['add', 'edit'])):
                     <input type="text" name="duration" class="form-control" value="<?php echo sanitize($course['duration']); ?>" placeholder="e.g., 4 Weeks" required>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Price ($)</label>
+                    <label class="form-label fw-semibold">Price (<?php echo CURRENCY_SYMBOL; ?>)</label>
                     <input type="number" step="0.01" name="price" class="form-control" value="<?php echo (float)$course['price']; ?>" required>
                 </div>
                 <div class="col-md-4">
@@ -587,7 +587,7 @@ if (in_array($action, ['add', 'edit'])):
                                     <td><strong class="text-dark"><?php echo sanitize($c['title']); ?></strong></td>
                                     <td><?php echo sanitize($c['category_name']); ?></td>
                                     <td><?php echo sanitize($c['duration']); ?></td>
-                                    <td><span class="fw-bold text-success"><?php echo $c['price'] > 0 ? '$' . number_format($c['price'], 2) : 'Free'; ?></span></td>
+                                    <td><span class="fw-bold text-success"><?php echo $c['price'] > 0 ? formatPrice($c['price']) : 'Free'; ?></span></td>
                                     <td>
                                         <span class="badge <?php echo $c['status'] === 'active' ? 'bg-success' : 'bg-secondary'; ?>">
                                             <?php echo ucfirst($c['status']); ?>

@@ -12,6 +12,33 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Currency Configuration (Ghana Cedis)
+if (!defined('CURRENCY_SYMBOL')) {
+    define('CURRENCY_SYMBOL', 'GH₵');
+}
+if (!defined('CURRENCY_CODE')) {
+    define('CURRENCY_CODE', 'GHS');
+}
+
+/**
+ * Format numeric amount in Ghana Cedis
+ * @param float|int|string $amount
+ * @param int $decimals
+ * @return string
+ */
+function formatPrice($amount, $decimals = 2) {
+    return CURRENCY_SYMBOL . number_format((float)$amount, $decimals);
+}
+
+/**
+ * Normalize stored price range strings (e.g. from services table) to Ghana Cedis
+ * @param string $range
+ * @return string
+ */
+function formatPriceRange($range) {
+    return str_replace('$', CURRENCY_SYMBOL, (string)$range);
+}
+
 /**
  * Clean input data for security (prevent XSS)
  * @param string $data

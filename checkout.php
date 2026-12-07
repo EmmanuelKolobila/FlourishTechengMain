@@ -201,12 +201,12 @@ if ($step === 'success' && isset($_SESSION['last_order'])) {
                     <?php if ($lastOrder['payment_method'] === 'Cash on Delivery'): ?>
                         <div class="alert alert-info border-0 text-start">
                             <h6 class="fw-bold mb-1"><i class="fa-solid fa-truck-fast me-2"></i>Cash on Delivery Info</h6>
-                            <p class="mb-0 small text-secondary">Please prepare the total sum of <strong>$<?php echo number_format($lastOrder['amount'], 2); ?></strong> in cash. Our rider will collect it upon delivery.</p>
+                            <p class="mb-0 small text-secondary">Please prepare the total sum of <strong><?php echo formatPrice($lastOrder['amount']); ?></strong> in cash. Our rider will collect it upon delivery.</p>
                         </div>
                     <?php else: ?>
                         <!-- Mobile Money / Bank Transfer Instructions -->
                         <div class="card bg-light border-0 p-4 text-start mb-4">
-                            <h6 class="fw-bold mb-3"><i class="fa-solid fa-credit-card me-2"></i>How to Pay: $<?php echo number_format($lastOrder['amount'], 2); ?></h6>
+                            <h6 class="fw-bold mb-3"><i class="fa-solid fa-credit-card me-2"></i>How to Pay: <?php echo formatPrice($lastOrder['amount']); ?></h6>
                             
                             <?php if ($lastOrder['payment_method'] === 'Mobile Money'): ?>
                                 <p class="small text-secondary mb-1"><strong>Step 1:</strong> Transfer the total to our MTN MoMo Merchant account:</p>
@@ -314,7 +314,7 @@ if ($step === 'success' && isset($_SESSION['last_order'])) {
                             ?>
                             <div class="d-flex justify-content-between text-secondary">
                                 <span class="text-truncate" style="max-width: 250px;"><?php echo sanitize($item['name']); ?> <strong class="text-dark">x <?php echo $item['quantity']; ?></strong></span>
-                                <span>$<?php echo number_format($price * $item['quantity'], 2); ?></span>
+                                <span><?php echo formatPrice($price * $item['quantity']); ?></span>
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -323,11 +323,11 @@ if ($step === 'success' && isset($_SESSION['last_order'])) {
 
                     <div class="d-flex justify-content-between mb-2 text-secondary">
                         <span>Cart Subtotal</span>
-                        <span>$<?php echo number_format($subtotal, 2); ?></span>
+                        <span><?php echo formatPrice($subtotal); ?></span>
                     </div>
                     <div class="d-flex justify-content-between mb-2 text-secondary">
                         <span>Tax Rate (<?php echo $taxRate; ?>%)</span>
-                        <span>$<?php echo number_format($taxAmount, 2); ?></span>
+                        <span><?php echo formatPrice($taxAmount); ?></span>
                     </div>
                     <div class="d-flex justify-content-between mb-3 text-secondary">
                         <span>Shipping</span>
@@ -338,7 +338,7 @@ if ($step === 'success' && isset($_SESSION['last_order'])) {
 
                     <div class="d-flex justify-content-between mb-3 align-items-center">
                         <span class="fw-bold fs-5">Order Total</span>
-                        <span class="fw-bold fs-4 text-primary-custom">$<?php echo number_format($totalAmount, 2); ?></span>
+                        <span class="fw-bold fs-4 text-primary-custom"><?php echo formatPrice($totalAmount); ?></span>
                     </div>
                 </div>
 

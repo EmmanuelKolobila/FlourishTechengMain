@@ -105,7 +105,7 @@ try {
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem; letter-spacing: 0.5px;">Total Revenue</h6>
-                    <h3 class="mb-0 fw-bold">$<?php echo number_format($totalRevenue, 2); ?></h3>
+                    <h3 class="mb-0 fw-bold"><?php echo formatPrice($totalRevenue); ?></h3>
                 </div>
                 <div class="bg-primary-light text-primary-custom p-3 rounded-circle">
                     <i class="fa-solid fa-wallet fs-4"></i>
@@ -231,7 +231,7 @@ try {
                                 <tr>
                                     <td><strong class="text-secondary"><?php echo sanitize($order['order_number']); ?></strong></td>
                                     <td><?php echo sanitize($order['customer_name']); ?></td>
-                                    <td>$<?php echo number_format($order['net_amount'], 2); ?></td>
+                                    <td><?php echo formatPrice($order['net_amount']); ?></td>
                                     <td>
                                         <?php
                                         $badge = 'bg-secondary';
@@ -311,7 +311,7 @@ document.addEventListener("DOMContentLoaded", function() {
         data: {
             labels: revenueLabels,
             datasets: [{
-                label: 'Monthly Revenue ($)',
+                label: 'Monthly Revenue (<?php echo CURRENCY_SYMBOL; ?>)',
                 data: revenueValues,
                 borderColor: '#10B981', // Emerald green
                 backgroundColor: 'rgba(16, 185, 129, 0.1)',

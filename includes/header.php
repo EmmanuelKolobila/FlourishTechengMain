@@ -40,6 +40,9 @@ if (isCustomerLoggedIn()) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flourish Techeng Limited - Shop & SkillUp</title>
     <!-- Google Fonts -->
+     <!-- header logo -->
+       <link rel="icon" type="image/png" href="images/logo.JPEG ">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -61,7 +64,10 @@ if (isCustomerLoggedIn()) {
 <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="<?php echo BASE_URL; ?>index.php">
-            <i class="fa-solid fa-solar-panel text-primary-custom me-2 fs-3"></i>
+            <img src="images/logo.JPEG"
+                 alt="Company Logo"
+                class="me-2"
+                style="width: 50px; height: 50px; object-fit: contain;">
             <div>
                 <span class="d-block fw-bold lh-1 text-dark">FLOURISH</span>
                 <small class="fs-6 fw-semibold text-secondary-custom" style="font-size: 0.75rem; letter-spacing: 1px;">TECHENG</small>

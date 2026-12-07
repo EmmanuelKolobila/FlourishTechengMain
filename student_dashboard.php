@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_course'])) {
                 $update->execute([$enrollmentId]);
 
                 // Create a notification for the student
-                $msg = "Payment of $" . number_format($enrollment['price'], 2) . " via " . $paymentMethod . " for the course '" . $enrollment['title'] . "' has been received. You now have full access to all course materials!";
+                $msg = "Payment of " . formatPrice($enrollment['price']) . " via " . $paymentMethod . " for the course '" . $enrollment['title'] . "' has been received. You now have full access to all course materials!";
                 $db->prepare("
                     INSERT INTO notifications (user_id, user_type, title, message) 
                     VALUES (?, 'student', 'Payment Confirmed', ?)
@@ -287,7 +287,7 @@ $activeTab = sanitize($_GET['tab'] ?? 'courses');
                                                         <span class="text-muted">Payment: <span class="badge <?php echo $payClass; ?> rounded px-2 py-0.5" style="font-size: 0.75rem;"><?php echo $e['payment_status']; ?></span></span>
                                                     </div>
                                                     <div class="fw-bold text-success fs-5">
-                                                        <?php echo $e['price'] > 0 ? '$' . number_format($e['price'], 2) : 'FREE'; ?>
+                                                        <?php echo $e['price'] > 0 ? formatPrice($e['price']) : 'FREE'; ?>
                                                     </div>
                                                 </div>
 
@@ -298,7 +298,7 @@ $activeTab = sanitize($_GET['tab'] ?? 'courses');
                                                                 data-id="<?php echo $e['enrollment_id']; ?>" 
                                                                 data-title="<?php echo sanitize($e['title']); ?>" 
                                                                 data-price="<?php echo number_format($e['price'], 2); ?>">
-                                                            <i class="fa-solid fa-credit-card me-1"></i> Pay Now ($<?php echo number_format($e['price'], 2); ?>)
+                                                            <i class="fa-solid fa-credit-card me-1"></i> Pay Now (<?php echo formatPrice($e['price']); ?>)
                                                         </button>
                                                     <?php else: ?>
                                                         <!-- Access Materials -->
@@ -490,7 +490,7 @@ $activeTab = sanitize($_GET['tab'] ?? 'courses');
                     <p class="text-muted small">You are simulating a secure payment for the following technical training course:</p>
                     <div class="p-3 bg-light rounded-3 mb-4">
                         <h6 class="fw-bold mb-1 text-dark" id="modalCourseTitle">Course Title</h6>
-                        <div class="text-danger fw-bold fs-5" id="modalCoursePrice">$0.00</div>
+                        <div class="text-danger fw-bold fs-5" id="modalCoursePrice"><?php echo CURRENCY_SYMBOL; ?>0.00</div>
                     </div>
 
                     <input type="hidden" name="pay_course" value="1">
@@ -536,7 +536,7 @@ $(document).ready(function() {
 
         $('#modalEnrollmentId').val(eId);
         $('#modalCourseTitle').text(title);
-        $('#modalCoursePrice').text('$' + price);
+        $('#modalCoursePrice').text('<?php echo CURRENCY_SYMBOL; ?>' + price);
 
         var myModal = new bootstrap.Modal(document.getElementById('paymentSimulatorModal'));
         myModal.show();
